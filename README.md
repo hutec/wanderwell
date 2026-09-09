@@ -25,6 +25,15 @@ the past with similar intents.
 | `ADMIN_USER_ID` | No | Strava user ID for admin access (required for `/update` endpoint) |
 | `RASTER_TILE_TOKEN` | Yes, when using raster explorer tiles | Existing database-backed user token used by `RequireTokenAuth` for the style-bundle job |
 
+And for the prod deployment:
+
+| Variable | Description |
+|---|---|
+| `PUBLIC_HOST` | Public host address |
+| `ACME_EMAIL` | Email address for the certificate |
+
+
+
 ## Setup
 
 ### Setup Strava Callback
