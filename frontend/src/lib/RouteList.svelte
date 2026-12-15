@@ -6,7 +6,7 @@
 	};
 
 	const formatElevation = (elevation: number) => {
-	    return `${elevation.toFixed(0)} m`;
+		return `${elevation.toFixed(0)} m`;
 	};
 
 	$effect(() => {
@@ -45,7 +45,8 @@
 						<div class="min-w-0">
 							<div class="truncate text-sm font-medium text-slate-900">{route.name}</div>
 							<div class="text-xs text-slate-500">
-								{new Date(route.start_date).toLocaleDateString()} · {formatDistance(route.distance)} · {formatElevation(route.elevation)}
+								{new Date(route.start_date).toLocaleDateString()} · {formatDistance(route.distance)} ·
+								{formatElevation(route.elevation)}
 							</div>
 						</div>
 					</label>
