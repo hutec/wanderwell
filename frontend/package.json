@@ -4,6 +4,7 @@
 	"version": "0.0.1",
 	"type": "module",
 	"imports": {
+		"#lib": "./src/lib/index.js",
 		"#lib/*": "./src/lib/*"
 	},
 	"scripts": {
@@ -33,8 +34,8 @@
 		"prettier": "^3.8.1",
 		"prettier-plugin-svelte": "^3.4.1",
 		"prettier-plugin-tailwindcss": "^0.7.2",
-		"svelte": "^5.49.2",
-		"svelte-check": "^4.3.6",
+		"svelte": "^5.57.2",
+		"svelte-check": "^4.7.5",
 		"svelte-maplibre-gl": "^1.0.3",
 		"tailwindcss": "^4.1.18",
 		"typescript": "^6.0.3",
