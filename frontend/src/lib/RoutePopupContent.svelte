@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Route } from '$lib/types/route';
+	import type { Route } from '#lib/types/route.js';
 
 	let {
 		features,

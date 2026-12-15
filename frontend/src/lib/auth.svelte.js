@@ -1,4 +1,4 @@
-import { apiEndpoint } from '$lib/config';
+import { apiEndpoint } from '#lib/config.js';
 
 export const authState = $state({
 	/** @type {boolean} */

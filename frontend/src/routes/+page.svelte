@@ -1,12 +1,12 @@
 <script lang="ts">
-	import RouteList from '$lib/RouteList.svelte';
-	import { routesState, loadRoutes, type BasemapKey, BASEMAP_KEYS } from '$lib/state.svelte';
-	import { getBaseStyle } from '$lib/mapStyle.svelte';
-	import { tileServerEndpoint } from '$lib/config';
-	import { checkAuth, login, logout, authState } from '$lib/auth.svelte';
+	import RouteList from '#lib/RouteList.svelte';
+	import { routesState, loadRoutes, type BasemapKey, BASEMAP_KEYS } from '#lib/state.svelte.js';
+	import { getBaseStyle } from '#lib/mapStyle.svelte.js';
+	import { tileServerEndpoint } from '#lib/config.js';
+	import { checkAuth, login, logout, authState } from '#lib/auth.svelte.js';
 	import { mount, unmount } from 'svelte';
-	import RoutePopupContent from '$lib/RoutePopupContent.svelte';
-	import type { Route } from '$lib/types/route';
+	import RoutePopupContent from '#lib/RoutePopupContent.svelte';
+	import type { Route } from '#lib/types/route.js';
 
 	import { MapLibre, NavigationControl, GeolocateControl } from 'svelte-maplibre-gl';
 	import type {

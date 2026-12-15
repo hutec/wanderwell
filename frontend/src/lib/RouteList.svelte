@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { routesState } from '$lib/state.svelte';
+	import { routesState } from '#lib/state.svelte.js';
 
 	const formatDistance = (distance: number) => {
 		return `${distance.toFixed(2)} km`;
