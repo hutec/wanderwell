@@ -1,5 +1,5 @@
 import type { StyleSpecification } from 'maplibre-gl';
-import { type BasemapKey } from '$lib/state.svelte';
+import { type BasemapKey } from '#lib/state.svelte.js';
 
 const BASEMAP_FILES: Record<BasemapKey, string> = {
 	graybeard: '/versatilesgraybeard.json',

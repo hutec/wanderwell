@@ -1,4 +1,4 @@
-import { PUBLIC_API_URL, PUBLIC_TILE_SERVER_URL } from '$env/static/public';
+import { PUBLIC_API_URL, PUBLIC_TILE_SERVER_URL } from '$app/env/public';
 
 export const config = {
 	apiUrl: PUBLIC_API_URL,

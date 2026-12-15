@@ -1,5 +1,5 @@
-import { apiEndpoint } from '$lib/config';
-import type { Route } from '$lib/types/route';
+import { apiEndpoint } from '#lib/config.js';
+import type { Route } from '#lib/types/route.js';
 
 export const BASEMAP_KEYS = ['graybeard', 'colorful'] as const;
 export type BasemapKey = (typeof BASEMAP_KEYS)[number];
