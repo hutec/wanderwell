@@ -25,13 +25,20 @@ the past with similar intents.
 | `ADMIN_USER_ID` | No | Strava user ID for admin access (required for `/update` endpoint) |
 | `RASTER_TILE_TOKEN` | Yes, when using raster explorer tiles | Existing database-backed user token used by `RequireTokenAuth` for the style-bundle job |
 
-And for the prod deployment:
+## Production deployment
+
+Add the following settings to the `.env` file 
 
 | Variable | Description |
 |---|---|
-| `PUBLIC_HOST` | Public host address |
-| `ACME_EMAIL` | Email address for the certificate |
+| `PUBLIC_HOST` | Public hostname without a scheme or path, e.g. `wanderwell.example.com` |
+| `ACME_EMAIL` | Email address for the Let's Encrypt account |
 
+From the repository root, start the production stack with:
+
+```sh
+docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+```
 
 
 ## Setup
