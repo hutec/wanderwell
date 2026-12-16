@@ -16,6 +16,10 @@ services:
       - ./letsencrypt:/letsencrypt
 
   backend:
+    environment:
+      REDIRECT_URI: https://${PUBLIC_HOST:?PUBLIC_HOST is required}/api/user_token_exchange
+      WEBHOOK_URI: https://${PUBLIC_HOST:?PUBLIC_HOST is required}/api/webhook
+      FRONTEND_URL: https://${PUBLIC_HOST:?PUBLIC_HOST is required}
     ports: !reset []
     labels:
       - "traefik.enable=true"
@@ -27,6 +31,10 @@ services:
       - "traefik.http.services.backend.loadbalancer.server.port=3000"
 
   frontend:
+    build:
+      args:
+        PUBLIC_API_URL: /api
+        PUBLIC_TILE_SERVER_URL: /vector
     ports: !reset []
     labels:
       - "traefik.enable=true"
