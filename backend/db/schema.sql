@@ -133,20 +133,20 @@ CREATE OR REPLACE FUNCTION user_explorer_tiles(z int, x int, y int, query_params
 		        env, 4096, 0, true
 		      ) AS geom
 		    FROM (
-		      -- Distinct zoom-14 cells touched by the user's routes within this tile.
+		      -- Expose points as rows so the planner can hash-deduplicate cells
+		      -- and sort only the unique cell IDs before encoding.
 		      SELECT DISTINCT
-		        floor((ST_X(pt) + world) / (2 * world) * n)::int AS tx,
-		        floor((world - ST_Y(pt)) / (2 * world) * n)::int AS ty
-		      FROM (
-		        SELECT (ST_DumpPoints(
-		                  ST_Segmentize(
-		                    ST_Transform(ST_Intersection(r.geom, env4326), 3857),
-		                    step_m))).geom AS pt
-		        FROM route r
-		        WHERE r.user_id = uid
-		          AND r.geom IS NOT NULL
-		          AND r.geom && env4326
-		      ) p
+		        floor((ST_X(p.geom) + world) / (2 * world) * n)::int AS tx,
+		        floor((world - ST_Y(p.geom)) / (2 * world) * n)::int AS ty
+		      FROM route r
+		      CROSS JOIN LATERAL ST_DumpPoints(
+		        ST_Segmentize(
+		          ST_Transform(ST_Intersection(r.geom, env4326), 3857),
+		          step_m)
+		      ) AS p
+		      WHERE r.user_id = uid
+		        AND r.geom && env4326
+		      ORDER BY tx, ty
 		    ) tiles
 		  ) tile;
 
