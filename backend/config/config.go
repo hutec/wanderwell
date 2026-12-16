@@ -17,7 +17,6 @@ type Config struct {
 	FrontendURL        string // for CORS
 	// for goth sessions
 	SESSION_SECRET string
-	SESSION_KEY    string
 	// optional: URL of the Vinyl Cache tile proxy for cache invalidation
 	TileCacheURL string
 	// optional: Strava user ID of the admin user (for restricted endpoints)
@@ -42,7 +41,6 @@ func Load() (*Config, error) {
 		ServerPort:         os.Getenv("SERVER_PORT"),
 		FrontendURL:        os.Getenv("FRONTEND_URL"),
 		SESSION_SECRET:     os.Getenv("SESSION_SECRET"),
-		SESSION_KEY:        os.Getenv("SESSION_KEY"),
 		TileCacheURL:       os.Getenv("TILE_CACHE_URL"),
 	}
 
@@ -66,7 +64,6 @@ func Load() (*Config, error) {
 		"SERVER_PORT":          cfg.ServerPort,
 		"FRONTEND_URL":         cfg.FrontendURL,
 		"SESSION_SECRET":       cfg.SESSION_SECRET,
-		"SESSION_KEY":          cfg.SESSION_KEY,
 	}
 
 	for name, value := range requiredFields {

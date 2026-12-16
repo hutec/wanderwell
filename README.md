@@ -20,7 +20,6 @@ the past with similar intents.
 | `SERVER_PORT` | Yes | Backend listen address (e.g., `:3000`) |
 | `FRONTEND_URL` | Yes | Frontend URL for CORS |
 | `SESSION_SECRET` | Yes | Session encryption secret |
-| `SESSION_KEY` | Yes | Session key name |
 | `TILE_CACHE_URL` | No | URL of the tile cache proxy for invalidation |
 | `ADMIN_USER_ID` | No | Strava user ID for admin access (required for `/update` endpoint) |
 | `RASTER_TILE_TOKEN` | Yes, when using raster explorer tiles | Existing database-backed user token used by `RequireTokenAuth` for the style-bundle job |
