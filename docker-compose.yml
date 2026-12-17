@@ -52,10 +52,12 @@ services:
       retries: 10
 
   vector-tileserver:
-    image: ghcr.io/maplibre/martin:1.4.0
-    command: ["--cache-size", "0", "--base-path", "/vector"]
+    image: ghcr.io/maplibre/martin:2.1.0
+    command: ["--config", "/config/martin.yaml", "--cache-size", "0", "--base-path", "/vector"]
     environment:
       - DATABASE_URL=postgres://postgres:${POSTGRES_PASSWORD}@postgis:5432/wanderwell?sslmode=disable
+    volumes:
+      - ./martin.yaml:/config/martin.yaml:ro
     depends_on:
       postgis:
         condition: service_healthy

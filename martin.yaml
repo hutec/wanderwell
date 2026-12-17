@@ -1,0 +1,2 @@
+postgres:
+  connection_string: ${DATABASE_URL}
