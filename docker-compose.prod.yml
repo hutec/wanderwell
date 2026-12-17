@@ -42,7 +42,7 @@ services:
 
   vector-tileserver:
     ports: !reset []
-    command: ["--cache-size", "0", "--base-path", "/vector"]
+    command: ["--config", "/config/martin.yaml", "--cache-size", "0", "--base-path", "/vector"]
     labels:
       - "traefik.enable=false"
 
