@@ -10,14 +10,13 @@ services:
     environment:
       STRAVA_CLIENT_ID: ${STRAVA_CLIENT_ID}
       STRAVA_CLIENT_SECRET: ${STRAVA_CLIENT_SECRET}
-      REDIRECT_URI: ${REDIRECT_URI}
-      WEBHOOK_URI: ${WEBHOOK_URI}
+      REDIRECT_URI: ${REDIRECT_URI:-http://localhost:3000/user_token_exchange}
+      WEBHOOK_URI: ${WEBHOOK_URI:-http://localhost:3000/webhook}
       VERIFY_TOKEN: ${VERIFY_TOKEN}
       DATABASE_PATH: postgres://postgres:${POSTGRES_PASSWORD}@postgis:5432/wanderwell?sslmode=disable
       SERVER_PORT: ":3000"
-      FRONTEND_URL: ${FRONTEND_URL}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:8080}
       SESSION_SECRET: ${SESSION_SECRET}
-      SESSION_KEY: ${SESSION_KEY}
       TILE_CACHE_URL: http://vinylcache:80
       ADMIN_USER_ID: ${ADMIN_USER_ID}
     restart: unless-stopped
@@ -26,8 +25,8 @@ services:
     build:
       context: ./frontend
       args:
-        PUBLIC_API_URL: ${PUBLIC_API_URL}
-        PUBLIC_TILE_SERVER_URL: ${PUBLIC_TILE_SERVER_URL}
+        PUBLIC_API_URL: ${PUBLIC_API_URL:-http://localhost:3000}
+        PUBLIC_TILE_SERVER_URL: ${PUBLIC_TILE_SERVER_URL:-http://localhost:3001/vector}
     ports:
       - "8080:80"
     depends_on:

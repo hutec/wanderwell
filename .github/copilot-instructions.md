@@ -65,7 +65,7 @@ docker compose exec postgis psql -U wanderwell wanderwell
 
 ## Environment Variables
 
-All vars are loaded from a `.env` file at the project root and passed to services via `docker-compose.yml`.
+Compose reads settings from a root `.env` file. The base Compose file supplies local URL defaults; `docker-compose.prod.yml` derives backend URLs from `PUBLIC_HOST` and uses same-origin frontend paths.
 
 | Variable | Used by |
 |---|---|
@@ -74,9 +74,10 @@ All vars are loaded from a `.env` file at the project root and passed to service
 | `DATABASE_PATH` | Backend DB connection string |
 | `SERVER_PORT` | Backend listen address (e.g. `:3000`) |
 | `FRONTEND_URL` | Backend CORS allowlist |
-| `SESSION_SECRET`, `SESSION_KEY` | Backend session management |
+| `SESSION_SECRET` | Backend session management |
 | `POSTGRES_PASSWORD` | postgis service |
-| `PUBLIC_API_URL`, `PUBLIC_TILE_SERVER_URL` | Frontend build-time args |
+| `PUBLIC_API_URL`, `PUBLIC_TILE_SERVER_URL` | Frontend build-time args (local overrides; fixed to `/api` and `/vector` in production) |
+| `PUBLIC_HOST`, `ACME_EMAIL` | Production hostname and Let's Encrypt account |
 
 ## Strava Webhook Setup
 
